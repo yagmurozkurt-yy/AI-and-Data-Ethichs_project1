@@ -1,0 +1,12 @@
+# Pipeline threat map
+
+| Step | Privacy risk | Security / integrity risk | Control implemented in this project |
+|---|---|---|---|
+| Extract | Downloading person-level records creates another copy | A source CSV may change between downloads | The notebook pins and verifies SHA-256 digests for all three source files before use; it checks the 2025 year field and links to the publisher |
+| Stage | The staging dataframe retains detailed source fields, including identifiers and potentially identifying time/location attributes | Invalid labels, missing keys or changed source structure could corrupt processing | Keep `data/staging/clean.csv` local; profile blanks and `-1` values; validate the casualty composite key, age range and allowed target; validate join cardinality and unmatched keys |
+| Curate | Exact age and detailed combinations can single people out | Unexpected columns or target-derived information could leak into predictors | Export a strict curated allowlist (`age_group`, `mode`, `speed_band`, target); do not publish staging data; the notebook's group-size check reports k=1 / 1,747 singleton groups for detailed features versus k=13 / zero singletons for curated features |
+| Train/test | Casualties from the same collision could appear in both partitions | Shared-event leakage can inflate evaluation scores; fitting preprocessing before splitting can leak information | Split by `collision_index`; assert disjoint collision IDs; fit the one-hot encoder and models on training rows only |
+| Explain | A prediction example could disclose an identifiable event | A hand-picked path could misrepresent model behavior | Trace examples using only the minimized model's broad inputs; show actual class, predicted class and decision path; include an incorrect prediction |
+| Publish | Staging rows, source identifiers or small-group results could be redistributed | Unreviewed artifacts or a replaced model could be mistaken for approved outputs | `.gitignore` excludes raw, staging and curated CSV files; publish code and aggregate evaluation outputs only; do not publish person-level staging data or model binaries |
+
+The group-size check is a basic uniqueness diagnostic, not proof that the data are anonymous. The detailed comparison model and group audit use recorded sex and other detailed staging-derived fields; the curated model table does not. Keep that distinction clear in public documentation.

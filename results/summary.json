@@ -1,0 +1,222 @@
+{
+  "raw": {
+    "casualty": [
+      127883,
+      24
+    ],
+    "collision": [
+      101525,
+      44
+    ],
+    "vehicle": [
+      183948,
+      32
+    ]
+  },
+  "duplicates": 0,
+  "rows": [
+    [
+      "Original casualties",
+      127883
+    ],
+    [
+      "Remove exact duplicates",
+      127883
+    ],
+    [
+      "Known target",
+      127883
+    ],
+    [
+      "Join collision",
+      127883
+    ],
+    [
+      "Join vehicle",
+      127883
+    ],
+    [
+      "Project model columns; retain unknowns",
+      127883
+    ]
+  ],
+  "train": 102283,
+  "test": 25600,
+  "scores": {
+    "Majority": {
+      "accuracy": 0.7693359375,
+      "macro_f1": 0.28987746991941715
+    },
+    "Detailed tree": {
+      "accuracy": 0.4712890625,
+      "macro_f1": 0.33556818854355747
+    },
+    "Minimized tree": {
+      "accuracy": 0.4383203125,
+      "macro_f1": 0.3218217546371464
+    }
+  },
+  "importance": {
+    "mode": 0.03731060376764439,
+    "age_group": 0.0003856883948590739,
+    "speed_band": -0.0043138832369686965
+  },
+  "examples": [
+    {
+      "actual": "Slight",
+      "predicted": "Serious",
+      "inputs": {
+        "age_group": "35-64",
+        "mode": "Pedestrian",
+        "speed_band": "Up to 30 mph"
+      },
+      "rules": [
+        "speed_band_Over 30 mph absent",
+        "age_group_65+ absent",
+        "mode_Car or taxi absent",
+        "mode_Motorcycle absent",
+        "age_group_Unknown absent",
+        "mode_Pedestrian present"
+      ]
+    },
+    {
+      "actual": "Serious",
+      "predicted": "Serious",
+      "inputs": {
+        "age_group": "0-17",
+        "mode": "Pedestrian",
+        "speed_band": "Over 30 mph"
+      },
+      "rules": [
+        "speed_band_Over 30 mph present",
+        "mode_Car or taxi absent",
+        "mode_Other or unknown absent",
+        "mode_Pedestrian present",
+        "age_group_0-17 present"
+      ]
+    },
+    {
+      "actual": "Serious",
+      "predicted": "Fatal",
+      "inputs": {
+        "age_group": "18-34",
+        "mode": "Pedestrian",
+        "speed_band": "Over 30 mph"
+      },
+      "rules": [
+        "speed_band_Over 30 mph present",
+        "mode_Car or taxi absent",
+        "mode_Other or unknown absent",
+        "mode_Pedestrian present",
+        "age_group_0-17 absent",
+        "age_group_65+ absent"
+      ]
+    }
+  ],
+  "privacy": {
+    "original": {
+      "k": 1,
+      "singletons": 1747
+    },
+    "curated": {
+      "k": 13,
+      "singletons": 0
+    }
+  },
+  "groups": [
+    {
+      "field": "sex",
+      "group": "Female",
+      "n": 9759,
+      "accuracy": 0.48550056358233423,
+      "macro_f1": 0.3215803392461044,
+      "fatal_n": 68,
+      "fatal_recall": 0.5882352941176471
+    },
+    {
+      "field": "sex",
+      "group": "Male",
+      "n": 15548,
+      "accuracy": 0.40352456907640855,
+      "macro_f1": 0.31324745753985705,
+      "fatal_n": 234,
+      "fatal_recall": 0.5811965811965812
+    },
+    {
+      "field": "sex",
+      "group": "Unknown",
+      "n": 293,
+      "accuracy": 0.7133105802047781,
+      "macro_f1": 0.3306648263170002,
+      "fatal_n": 0,
+      "fatal_recall": null
+    },
+    {
+      "field": "age_group",
+      "group": "0-17",
+      "n": 3159,
+      "accuracy": 0.49952516619183285,
+      "macro_f1": 0.32722536196247237,
+      "fatal_n": 29,
+      "fatal_recall": 0.0
+    },
+    {
+      "field": "age_group",
+      "group": "18-34",
+      "n": 8969,
+      "accuracy": 0.3335934886832423,
+      "macro_f1": 0.2659882483102319,
+      "fatal_n": 82,
+      "fatal_recall": 0.6341463414634146
+    },
+    {
+      "field": "age_group",
+      "group": "35-64",
+      "n": 9927,
+      "accuracy": 0.6010879419764279,
+      "macro_f1": 0.3966171988436493,
+      "fatal_n": 100,
+      "fatal_recall": 0.34
+    },
+    {
+      "field": "age_group",
+      "group": "65+",
+      "n": 2954,
+      "accuracy": 0.057210561949898445,
+      "macro_f1": 0.07065938057653921,
+      "fatal_n": 91,
+      "fatal_recall": 0.989010989010989
+    },
+    {
+      "field": "age_group",
+      "group": "Unknown",
+      "n": 591,
+      "accuracy": 0.871404399323181,
+      "macro_f1": 0.3320253260539885,
+      "fatal_n": 0,
+      "fatal_recall": null
+    }
+  ],
+  "cm": [
+    [
+      176,
+      58,
+      68
+    ],
+    [
+      1755,
+      2445,
+      1403
+    ],
+    [
+      4677,
+      6418,
+      8600
+    ]
+  ],
+  "target": [
+    1538,
+    27758,
+    98587
+  ]
+}
